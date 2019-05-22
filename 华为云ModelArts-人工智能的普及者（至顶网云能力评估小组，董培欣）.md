@@ -1,3 +1,4 @@
 作者 |  董培欣
+
 华为云所推出的AI开发平台ModelArts（以下简称ModelArts），是一个人工智能的普及性工具。下面，至顶网云能力评估小组将通过实际的应用功能体验，向大家展示如何利用ModelArts，通过一些简易的操作，就可以通过人工智能的方式，对数据进行分析处理。 
 文章链接：https://mp.weixin.qq.com/s?__biz=MzAxODMwOTc4OQ==&mid=2650692669&idx=1&sn=2cdf84919188ca514f16ea687acd007c&chksm=83d2cbcfb4a542d9c62cafd36136792a70d52d60d72b80116b8a32d57c6eb48dc37df90547c4&mpshare=1&scene=1&srcid=&from=singlemessage&ascene=1&devicetype=android-28&version=2700043b&nettype=WIFI&abtest_cookie=BAABAAoACwASABMABgAjlx4AVpkeAM%2BZHgDcmR4A95keAAOaHgAAAA%3D%3D&lang=zh_CN&pass_ticket=c5qTOUX03ZR8vYI%2BV8f7sKYXIosTt1vCDhtwcpxaljIP6h%2BAKMy4tZIztVVhsZbh&wx_header=1
