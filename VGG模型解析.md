@@ -5,7 +5,7 @@ VGG是牛津大学的Karen Simonyan和Andrew Zisserman在挑战2014年的ILSVRC�
 
 ## 卷积神经网络
 
-卷积和池化是卷及神经网络（以下简称CNN）中的核心。我们使用CNN处理图像时，通过设置卷积核的尺寸和深度，以及池化层的大小，完成图像的特征提取。一般而言，计算机中的图像按照RGB颜色模式存储，本质上是一个$(width, height, channels)$的三维数组，其中channels为3，代表RGB三个颜色通道，每个通道是一个$(width, height)$的二维数组，我们通过一个$n\times n$的参数矩阵，对二维数组进行矩阵点乘（每个元素对应相乘），然后将结果矩阵的值相加，计为输出矩阵中的一个单位值。这个过程如下图所示：
+卷积和池化是卷及神经网络（以下简称CNN）中的核心。我们使用CNN处理图像时，通过设置卷积核的尺寸和深度，以及池化层的大小，完成图像的特征提取。一般而言，计算机中的图像按照RGB颜色模式存储，本质上是一个(width, height, channels)的三维数组，其中channels为3，代表RGB三个颜色通道，每个通道是一个(width, height)的二维数组，我们通过一个n*n的参数矩阵，对二维数组进行矩阵点乘（每个元素对应相乘），然后将结果矩阵的值相加，计为输出矩阵中的一个单位值。这个过程如下图所示：
 
 ![convolution_process](https://github.com/huaweicloud/ModelArts-Lab/blob/images/wiki_images/vgg_model/convolution_process.gif)
 
