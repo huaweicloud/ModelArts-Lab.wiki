@@ -20,7 +20,7 @@ fork 之后，在个人项目目录下出现`ModelArts-Lab`项目，表示第一
 $ git clone https://github.com/huaweicloud/ModelArts-Lab.git
 ```
 
-如果想要节省时间，可以给`git clone`命令添加参数`--depth 1`，示例如下（添加该参数后，只会clone最近一次commit，而不会把所有的commits都clone到本地，从而节约时间）：
+如果想要节省时间，可以给`git clone`命令添加参数`--depth 1`，示例如下（添加该参数后，只会clone最近一次commit至本地，而不会把所有的commits都clone到本地，从而节约时间）：
 ```
 $ git clone --depth 1 https://github.com/huaweicloud/ModelArts-Lab.git
 ```
