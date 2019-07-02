@@ -2,7 +2,7 @@
 
 从2012年开始，卷积神经网络（Convolutional Neural Networks, CNN）极速发展，不断涌现出诸如AlexNet、VGGNet等优秀的神经网络。到了2015年，一个新型的网络更是颠覆了计算机视觉领域和深度学习领域，这就是ResNet。
 
-ResNet（Residual Neural Network）由微软研究院的何凯明等四名华人提出，其论文[**《Deep Residual Learning for Image Recognition》**](https://arxiv.org/abs/1512.03385)一举摘得CVPR2016最佳论文，下图就是它在ILSVRC和COCO 2015上的战绩。
+ResNet（Residual Neural Network）由微软研究院的何凯明等四名华人提出，其论文[**《Deep Residual Learning for Image Recognition》**](https://arxiv.org/abs/1512.03385)一举摘得CVPR2016最佳论文，下图就是它在 ILSVRC 和 COCO 2015 上的战绩。
 
 ![](./resnet_wiki/resnet_competition.png)
 
@@ -28,9 +28,9 @@ ResNet（Residual Neural Network）由微软研究院的何凯明等四名华人
 
 ![](./resnet_wiki/resnet_vs.png)
 
-其一为 VGG-19 网络（这是VGG paper中最深的亦是最有效的一种网络结构），另外则是顺着VGG网络思路继续简单地加深层次而形成的一种VGG朴素网络，它共有34个含参层。最后则是与上述34层朴素网络相对应的Resnet网络，由前面介绍的残差单元来构成。在[论文](https://arxiv.org/abs/1512.03385)中可以看到详细的实验对比结果，ResNet的结构可以极快的加速神经网络的训练，收敛性能好；模型的准确率有比较大的提升，分类性能好。
+其一为 VGG-19 网络（这是 VGG paper 中最深的亦是最有效的一种网络结构），另外则是顺着VGG网络思路继续简单地加深层次而形成的一种 VGG 朴素网络，它共有34个含参层。最后则是与上述34层朴素网络相对应的 Resnet 网络，由前面介绍的残差单元来构成。在[论文](https://arxiv.org/abs/1512.03385)中可以看到详细的实验对比结果，ResNet 的结构可以极快的加速神经网络的训练，收敛性能好；模型的准确率有比较大的提升，分类性能好。
 
-在ResNet中的网络结构单元被称为模块——block，其中会用到两种残差模块：一种是以两个 3x3 的卷积网络串接在一起作为一个残差模块，用于34-layer；另外一种，考虑到实际计算的时间和效率问题，作者提出了命名为 **bottleneck** 的结构块来代替常规的Resedual block，将 1x1 、3x3、1x1 的3个卷积网络串接在一起作为一个残差模块，常用于层数更多的网络中。如下图所示。
+在 ResNet 中的网络结构单元被称为模块——block，其中会用到两种残差模块：一种是以两个 3x3 的卷积网络串接在一起作为一个残差模块，用于34-layer；另外一种，考虑到实际计算的时间和效率问题，作者提出了命名为 **bottleneck** 的结构块来代替常规的 Resedual block，将 1x1 、3x3、1x1 的3个卷积网络串接在一起作为一个残差模块，常用于层数更多的网络中。如下图所示。
 
 ![](./resnet_wiki/shortcut_2.png)
 
@@ -145,9 +145,9 @@ def resnet_model(out_class, input_shape):
 - 网络较深，控制了参数数量。
 - 存在明显层级，特征图个数层层递进，保证输出特征的表达能力。
 - 使用较少池化层，大量采用下采样，提高传播效率。
-- 没有使用dropout，利用Batch Normalization和全局平均池化进行正则化，加快训练速度。
-- 层数较高时减少了3x3卷积核的个数，用1x1卷积核控制3x3卷积的输入输出特征map的数量。
+- 没有使用 dropout，利用 Batch Normalization 和全局平均池化进行正则化，加快训练速度。
+- 层数较高时减少了3x3卷积核的个数，用1x1卷积核控制3x3卷积的输入输出特征 map 的数量。
 
-深度残差网络的提出是CNN图像史上的一件里程碑事件，随着对其的不断深入研究，有很多ResNet的变体已经出现，如：ResNeXt、DenseNet、WideResNet等，有待读者继续深入关注和了解。
+深度残差网络的提出是CNN图像史上的一件里程碑事件，随着对其的不断深入研究，有很多 ResNet 的变体已经出现，如：ResNeXt、DenseNet、WideResNet等，有待读者继续深入关注和了解。
 
 
