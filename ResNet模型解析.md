@@ -39,7 +39,106 @@ ResNet（Residual Neural Network）由微软研究院的何凯明等四名华人
 
 ![](./resnet_wiki/resnet_all.png)
 
-上面一共提出了5种深度的ResNet，分别是18，34，50，101和152。比较常用的是50-layer，101-layer，152-layer。他们都是由上述的残差模块堆叠在一起实现的。
+上面一共提出了5种深度的ResNet，分别是18，34，50，101和152。比较常用的是50-layer，101-layer，152-layer。他们都是由上述的残差模块堆叠在一起实现的。在此以ResNet50为例，拆解其结构，使读者有更直观的了解。
+
+在Keras中，ResNet50的网络的整体结构示例为:
+
+```
+data  1,3,224,224
+
+conv  filter=64, kernel_size=7, pad=3,stride=2 1,64,112,112
+
+bn
+activation('relu')
+
+maxpool kernel_size=3,stride=2  1,64,56,56
+
+# block 1  (64,64,256)
+conv_block() in:1,64,56,56 filter=(64,64,256),out=1,256,56,56
+identity_block  in=1,256,56,56, filter=(64,64,256),out=1,256,56,56
+identity_block  in=1,256,56,56, filter=(64,64,256),out=1,256,56,56
+
+# block 2  (128,128,512)
+conv_block  in=1,256,56,56 filter=(128,128,512),out=1,512,28,28
+identity_block  in=1,256,56,56 filter=(128,128,512),out=1,512,28,28
+identity_block  in=1,256,56,56 filter=(128,128,512),out=1,512,28,28
+identity_block  in=1,256,56,56 filter=(128,128,512),out=1,512,28,28
+
+# block 3 (256,256,1024)
+conv_block  in=1,512,28,28 filter=(256,256,1024),out=1,1024,14,14
+identity_block  in=1,512,28,28 filter=(256,256,1024),out=1,1024,14,14
+identity_block  in=1,512,28,28 filter=(256,256,1024),out=1,1024,14,14
+identity_block  in=1,512,28,28 filter=(256,256,1024),out=1,1024,14,14
+identity_block  in=1,512,28,28 filter=(256,256,1024),out=1,1024,14,14
+identity_block  in=1,512,28,28 filter=(256,256,1024),out=1,1024,14,14
+
+# block 4 (512,512,2048)
+conv_block  in=1,1024,14,14 filter=(512,512,2048),out=1,2048,7,7
+identity_block  in=1,1024,14,14 filter=(512,512,2048),out=1,2048,7,7
+identity_block  in=1,1024,14,14 filter=(512,512,2048),out=1,2048,7,7
+
+maxpool kernel_size=7, stride=1 out=1,2048,1,1
+
+flatten
+
+dence(1,1000)
+
+acivation('softmax')
+
+probbility(1,1000)
+```
+
+在Keras代码中定义该网络模型，如下：
+
+```
+def resnet_model(out_class, input_shape):
+
+    inputs = Input(shape=input_shape) #1,3,224,224
+
+    #
+    x = Conv2D(64, (7, 7), strides=2, padding='same')(inputs) #conv1  1,64,112,112
+    x = BatchNormalization(axis=-1)(x) #bn_conv1
+    x = Activation('relu')(x) #conv1_relu
+
+    x = MaxPool2D(pool_size=(3,3),strides=2)(x) # 1,64,56,56
+
+    # block1  (64,64,256) 1,2 in:1,64,56,56
+    x = conv_block(x, [64, 64, 256]) #out=1,256,56,56
+    x = identity_block(x, [64, 64, 256]) #out=1,256,56,56
+    x = identity_block(x, [64, 64, 256]) #out=1,256,56,56
+
+    # block2  (128,128,512) 1,3 in:1,256,56,56
+    x = conv_block(x, [128,128,512]) #out=1,512,28,28
+    x = identity_block(x, [128,128,512]) #out=1,512,28,28
+    x = identity_block(x, [128,128,512]) #out=1,512,28,28
+    x = identity_block(x, [128, 128, 512])  # out=1,512,28,28
+
+    # block 3 (256,256,1024) 1,5 in:1,512,28,28
+    x = conv_block(x, [256,256,1024])  # out=1,1024,14,14
+    x = identity_block(x, [256, 256, 1024])  # out=1,1024,14,14
+    x = identity_block(x, [256, 256, 1024])  # out=1,1024,14,14
+    x = identity_block(x, [256, 256, 1024])  # out=1,1024,14,14
+    x = identity_block(x, [256, 256, 1024])  # out=1,1024,14,14
+    x = identity_block(x, [256, 256, 1024])  # out=1,1024,14,14
+
+    # block 4 (512,512,2048) 1,2 in:1,1024,14,14
+    x = conv_block(x, [512,512,2048])  # out=1,2048,7,7
+    x = identity_block(x, [512, 512, 2048])  # out=1,2048,7,7
+    x = identity_block(x, [512, 512, 2048])  # out=1,2048,7,7
+
+    # maxpool kernel_size=7, stride=1 out=1,2048,1,1
+    x = MaxPool2D(pool_size=(7, 7), strides=1)(x)
+
+    # flatten
+    x = Flatten()(x)
+
+    # Dense
+    x = Dense(classes, activation='softmax')(x) # out=1,1000
+
+    model = Model(inputs=inputs, outputs=out)
+
+    return model
+```
 
 下面是一些ResNets的其他特征：
 
