@@ -5,12 +5,14 @@
 第一步：登陆自己的github账号后，进入ModelArts-Lab的github主页，找到merit_rank文件夹中的积分排名文件`all_ranking.md`，点击右上角的编辑，如图：
 ![](./img/all_ranking.png)
 
-显示编辑页面，可添加个人的积分情况，或更新个人贡献积分及排名。
+显示编辑页面，可添加个人的积分情况，或更新个人贡献积分及排名。**请严格按照积分排行榜标准格式进行添加。**
 
 下图为示例更新内容，**新增"hexaemeron"用户，更新1个积分，并列出积分贡献点——完成案例：第一期，并附上链接**。
 
 之后在下方提出 propose ：
 ![](./img/edit.png)
+
+**注意，请同时在排行榜文本中和propose中提交更新内容，否则无法提交PR。**
 
 更新后点击下方`Propose file change`，可以看到更新前后的文本比较，如图绿色区域为新增部分，若有红色区域为删除部分。确认无误后点击`Create pull request`
 ![](./img/compare_change.png)
