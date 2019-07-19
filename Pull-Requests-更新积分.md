@@ -2,7 +2,7 @@
 
 本文将指导开发者进行 Pull Requests 操作更新贡献积分。
 
-第一步：登陆自己的github账号后，进入ModelArts-Lab的github主页，找到merit_rank文件夹中的积分排名文件`all_ranking.md`，点击右上角的编辑，如图：
+第一步：登陆自己的github账号后，进入ModelArts-Lab的github主页，找到merit_rank文件夹中的积分排名文件`all_ranking.md`，链接[可点这里](https://github.com/huaweicloud/ModelArts-Lab/blob/master/merit_rank/all_ranking.md)。点击右上角的编辑，如图：
 
 ![](./img/all_ranking.png)
 
